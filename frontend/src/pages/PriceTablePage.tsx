@@ -168,7 +168,7 @@ export default function PriceTablePage() {
                             </label>
 
                             <input
-                                id="engit dDate"
+                                id="endDate"
                                 type="date"
                                 lang="pt-BR"
                                 value={endDate}

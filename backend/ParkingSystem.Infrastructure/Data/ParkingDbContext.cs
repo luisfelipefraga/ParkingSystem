@@ -25,9 +25,6 @@ public class ParkingDbContext : DbContext
             .HasMaxLength(10);
 
         modelBuilder.Entity<ParkingStay>()
-            .HasIndex(p => p.LicensePlate);
-
-        modelBuilder.Entity<ParkingStay>()
             .HasIndex(p => p.LicensePlate)
             .IsUnique()
             .HasFilter("ExitTime IS NULL");
