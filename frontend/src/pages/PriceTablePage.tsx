@@ -153,6 +153,7 @@ export default function PriceTablePage() {
                             <input
                                 id="startDate"
                                 type="date"
+                                lang="pt-BR"
                                 value={startDate}
                                 onChange={(e) =>
                                     setStartDate(e.target.value)
@@ -167,8 +168,9 @@ export default function PriceTablePage() {
                             </label>
 
                             <input
-                                id="endDate"
+                                id="engit dDate"
                                 type="date"
+                                lang="pt-BR"
                                 value={endDate}
                                 onChange={(e) =>
                                     setEndDate(e.target.value)
