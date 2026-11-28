@@ -132,6 +132,13 @@ public class ParkingService
         var parkingStays = await _parkingRepository
             .GetByPlateAsync(licensePlate);
 
+        if (parkingStays.Count == 0)
+        {
+            throw new VehicleNotFoundException(
+                "Nenhuma movimentação encontrada para esta placa."
+            );
+        }
+
         return parkingStays.Select(ToDto).ToList();
     }
 
