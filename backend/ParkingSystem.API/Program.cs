@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using ParkingSystem.API.Middlewares;
 using ParkingSystem.Core.Calculators;
 using ParkingSystem.Core.Interfaces;
 using ParkingSystem.Core.Services;
@@ -25,14 +26,26 @@ builder.Services.AddScoped<PriceTableService>();
 
 builder.Services.AddSingleton<ParkingCalculator>();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Frontend", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
 var app = builder.Build();
+
+app.UseMiddleware<ExceptionMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+app.UseCors("Frontend");
 
 app.MapControllers();
 
